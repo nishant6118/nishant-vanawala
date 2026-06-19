@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nishant Vanawala — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink:      #14161d;
+      --sub:      #3d4250;
+      --muted:    #6b7080;
+      --accent:   #1f3a5f;   /* deep professional navy */
+      --accent-2: #2f5d8a;
+      --line:     #e4e7ee;
+      --line-2:   #eef0f5;
+      --bg:       #ffffff;
+      --chip:     #f1f4f9;
+    }
+
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+      .no-print { display: none !important; }
+      .page { margin: 0 !important; box-shadow: none !important; }
+      @page { margin: 12mm 0; }
+    }
+
+    body {
+      background: #e9ebf1;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Toolbar ── */
+    .bar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--accent); color: #fff;
+      padding: 11px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12.5px; font-weight: 500; letter-spacing: .02em;
+    }
+    .bar-title { opacity: .85; }
+    .bar-actions { display: flex; gap: 10px; align-items: center; }
+    .bar a { color: rgba(255,255,255,.72); text-decoration: none; font-size: 12px; }
+    .bar a:hover { color: #fff; }
+    .pbtn {
+      background: #fff; color: var(--accent);
+      border: none; padding: 7px 18px; border-radius: 6px;
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      cursor: pointer; letter-spacing: .02em;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .pbtn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+
+    /* ── Page ── */
+    .page {
+      background: var(--bg);
+      max-width: 800px;
+      margin: 26px auto;
+      padding: 46px 52px 44px;
+      box-shadow: 0 6px 44px rgba(20,30,60,.14);
+    }
+
+    /* ── Header ── */
+    header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; gap: 24px;
+      padding-bottom: 16px;
+      margin-bottom: 4px;
+      border-bottom: 2.5px solid var(--accent);
+    }
+    .name {
+      font-size: 33px; font-weight: 700;
+      letter-spacing: -.025em; line-height: 1;
+      color: var(--ink); margin-bottom: 6px;
+    }
+    .role {
+      font-size: 13.5px; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent-2);
+    }
+    .contact {
+      text-align: right; font-size: 12px;
+      line-height: 1.85; color: var(--muted);
+      white-space: nowrap;
+    }
+    .contact a { color: var(--muted); text-decoration: none; }
+    .contact a:hover { color: var(--accent-2); }
+    .contact .ic { color: var(--accent); font-weight: 600; }
+
+    /* ── Section ── */
+    .section { margin-top: 22px; }
+    .sec-title {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      position: relative; padding-left: 14px;
+    }
+    .sec-title::before {
+      content: ''; position: absolute; left: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .summary { font-size: 13px; color: var(--sub); line-height: 1.62; }
+
+    /* rows (edu / experience) */
+    .row { margin-bottom: 14px; }
+    .row:last-child { margin-bottom: 0; }
+    .row-top {
+      display: flex; justify-content: space-between;
+      align-items: baseline; gap: 14px; margin-bottom: 1px;
+    }
+    .row-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .row-org { font-size: 12.5px; font-weight: 500; color: var(--accent-2); }
+    .row-date {
+      font-size: 11.5px; font-weight: 500; color: var(--muted);
+      white-space: nowrap; letter-spacing: .02em;
+    }
+    .row-place { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .bullets { list-style: none; }
+    .bullets li {
+      font-size: 12.5px; color: var(--sub);
+      line-height: 1.55; padding-left: 15px;
+      position: relative; margin-bottom: 3px;
+    }
+    .bullets li::before {
+      content: ''; position: absolute; left: 0; top: 8px;
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    /* projects */
+    .proj { margin-bottom: 13px; padding-bottom: 13px; border-bottom: 1px solid var(--line-2); }
+    .proj:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+    .proj-top {
+      display: flex; justify-content: space-between;
+      align-items: baseline; gap: 12px; margin-bottom: 3px; flex-wrap: wrap;
+    }
+    .proj-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .proj-name span { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+    .proj-role { font-size: 11.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+    .proj-desc { font-size: 12.5px; color: var(--sub); line-height: 1.55; margin-bottom: 5px; }
+    .proj-desc b { color: var(--accent); font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      font-size: 10.5px; font-weight: 500;
+      padding: 2.5px 9px; border-radius: 4px;
+      background: var(--chip); color: var(--accent-2);
+      letter-spacing: .02em;
+    }
+
+    /* skills */
+    .sk-row { display: grid; grid-template-columns: 118px 1fr; gap: 14px; margin-bottom: 7px; }
+    .sk-row:last-child { margin-bottom: 0; }
+    .sk-cat { font-size: 11.5px; font-weight: 600; color: var(--accent); padding-top: 1px; }
+    .sk-vals { font-size: 12.5px; color: var(--sub); line-height: 1.5; }
+
+    .foot {
+      margin-top: 20px; padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 11px; color: var(--muted);
+      text-align: center; letter-spacing: .03em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bar no-print">
+    <span class="bar-title">Nishant Vanawala — Resume</span>
+    <div class="bar-actions">
+      <button class="pbtn" onclick="window.print()">⤓ &nbsp;Download PDF</button>
+    </div>
+  </div>
+
+  <div class="page">
+
+    <header>
+      <div>
+        <div class="name">Nishant Vanawala</div>
+        <div class="role">AI Engineer &nbsp;·&nbsp; Data Analyst &nbsp;·&nbsp; Full-Stack Developer</div>
+      </div>
+      <div class="contact">
+        <div><span class="ic">⌖</span> Melbourne, VIC, Australia</div>
+        <div><a href="mailto:vanawalanishant@gmail.com">vanawalanishant@gmail.com</a></div>
+        <div><a href="https://www.linkedin.com/in/nishant-vanawala/" target="_blank">linkedin.com/in/nishant-vanawala</a></div>
+        <div><a href="https://github.com/nishant6118" target="_blank">github.com/nishant6118</a></div>
+      </div>
+    </header>
+
+    <div class="section">
+      <div class="sec-title">Summary</div>
+      <p class="summary">
+        AI Engineer, Data Analyst, and Full-Stack Developer building production-grade infrastructure for the AI era — from runtime agent-control middleware to satellite-based compliance platforms, computer-vision pipelines, and custom analytics dashboards. Comfortable owning the full stack: Python backends, vector databases, LLM integration, cloud deployment, React frontends, and data visualisation. Currently completing a Master of Information Technology at Swinburne University while shipping systems that run in production.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Education</div>
+      <div class="row">
+        <div class="row-top">
+          <span class="row-title">Master of Information Technology <span class="row-org">— Swinburne University of Technology</span></span>
+          <span class="row-date">2024 – 2026</span>
+        </div>
+        <div class="row-place">Melbourne, Australia &nbsp;·&nbsp; Currently completing</div>
+      </div>
+      <div class="row">
+        <div class="row-top">
+          <span class="row-title">Bachelor of Computer Applications (BCA) <span class="row-org">— Sarvapalli Radhakrishnan College</span></span>
+          <span class="row-date">2017 – 2020</span>
+        </div>
+        <div class="row-place">India</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Experience</div>
+      <div class="row">
+        <div class="row-top">
+          <span class="row-title">System Administrator <span class="row-org">— Jaiman Broking Limited</span></span>
+          <span class="row-date">2020 – 2024</span>
+        </div>
+        <div class="row-place">India</div>
+        <ul class="bullets">
+          <li>Administered, monitored, and maintained production Linux server infrastructure for a financial brokerage, sustaining high uptime across trading operations.</li>
+          <li>Built and provisioned new server deployments, standardising configuration to reduce setup time and operational risk.</li>
+          <li>Delivered technical support to internal teams and clients, resolving incidents quickly and maintaining service-level commitments.</li>
+          <li>Partnered cross-functionally with operations and trading teams to align IT infrastructure with business needs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Projects</div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-name">Polaxis <span>— AI Agent Runtime Control Layer</span></span>
+          <span class="proj-role">Founder · 2025 – Present</span>
+        </div>
+        <p class="proj-desc">Built middleware that sits between AI agents and every tool they call — intercepting, enforcing, approving, and auditing each action before execution. Integrates in two lines of Python with any agent framework. Achieved <b>99.4% detection</b>, <b>0.15 ms p50 latency</b>, and resolved <b>89%</b> of calls without an LLM at <b>$0.00026</b> per call.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Redis</span><span class="tag">Claude API</span><span class="tag">Runtime Middleware</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-name">MnemonicAI <span>— Operational Memory Engine for LLMs</span></span>
+          <span class="proj-role">Founder · 2025 – Present</span>
+        </div>
+        <p class="proj-desc">Multi-tenant SaaS that captures agent events, extracts lessons via LLM reflection, and retrieves relevant context before future tasks. Engineered a <b>5-stage retrieval pipeline</b> (pgvector cosine + graph neighbours + domain scoring + Bayesian confidence), cutting from-scratch reasoning by <b>43%</b>; <b>3,463+</b> lessons running in production.</p>
+        <div class="tags"><span class="tag">Python 3.11</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">OpenAI Embeddings</span><span class="tag">ARQ + Redis</span><span class="tag">React</span><span class="tag">Railway</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-name">OrbitIQ <span>— Earth Observation Compliance Platform</span></span>
+          <span class="proj-role">Founder · 2026</span>
+        </div>
+        <p class="proj-desc">Converts live satellite data (<b>Sentinel-2, MODIS, ERA5-Land</b>) into regulator-facing compliance reports across carbon markets, mining, agriculture, and tailings-dam safety, with AI-generated narratives. Active research collaboration with Swinburne University academics in geospatial science and remote sensing.</p>
+        <div class="tags"><span class="tag">Sentinel-2</span><span class="tag">MODIS</span><span class="tag">Open-Meteo ERA5</span><span class="tag">Claude API</span><span class="tag">FastAPI</span><span class="tag">Vercel</span><span class="tag">Railway</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-name">SignSight AI <span>— Road Infrastructure Monitoring</span></span>
+          <span class="proj-role">Final-Year Project, Swinburne · 2026</span>
+        </div>
+        <p class="proj-desc">End-to-end computer-vision pipeline for road-sign damage detection and maintenance prioritisation across Victoria. Collected <b>10,000+</b> street-level images via Mapillary and built a multi-stage model chain — <b>YOLOv5 → YOLOv8 → CaiT-S24</b> — reaching <b>95.3%</b> segmentation accuracy and <b>96.2% mAP50-95</b>. Geospatial risk enrichment via Mapbox; results delivered through a Streamlit dashboard on AWS S3 + Supabase.</p>
+        <div class="tags"><span class="tag">YOLOv5 / v8</span><span class="tag">CaiT-S24</span><span class="tag">PyTorch</span><span class="tag">Streamlit</span><span class="tag">AWS S3</span><span class="tag">Supabase</span><span class="tag">Mapillary API</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-name">SafeLynk <span>— QR Vehicle Contact &amp; Emergency Alert App</span></span>
+          <span class="proj-role">Founder · 2025 – Present</span>
+        </div>
+        <p class="proj-desc">Privacy-first app for Australian drivers — QR stickers enable anonymous vehicle contact without exposing personal details; the premium tier triggers real-time emergency SMS alerts via Twilio. Shipped a full onboarding → QR-activation flow.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">MongoDB</span><span class="tag">Twilio</span></div>
+      </div>
+
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Skills</div>
+      <div class="sk-row"><span class="sk-cat">Languages</span><span class="sk-vals">Python · JavaScript · TypeScript · SQL · Bash</span></div>
+      <div class="sk-row"><span class="sk-cat">Frameworks</span><span class="sk-vals">FastAPI · React · Next.js · Streamlit · PyTorch</span></div>
+      <div class="sk-row"><span class="sk-cat">AI / ML</span><span class="sk-vals">LLM integration · Embeddings · Vector search (pgvector) · RAG pipelines · Computer vision (YOLOv5/v8, CaiT) · OpenAI &amp; Anthropic Claude APIs</span></div>
+      <div class="sk-row"><span class="sk-cat">Databases</span><span class="sk-vals">PostgreSQL · MongoDB · Redis · Supabase</span></div>
+      <div class="sk-row"><span class="sk-cat">Data Analytics</span><span class="sk-vals">Power BI · Tableau · Pandas · NumPy · Matplotlib · Plotly · Streamlit · Custom Dashboards</span></div>
+      <div class="sk-row"><span class="sk-cat">Infrastructure</span><span class="sk-vals">Railway · Vercel · Cloudflare Workers · AWS S3 · Docker · Linux server administration</span></div>
+      <div class="sk-row"><span class="sk-cat">Tools</span><span class="sk-vals">Git · Mapillary API · Mapbox · Twilio · Label Studio</span></div>
+    </div>
+
+    <div class="foot">
+      Melbourne, Australia &nbsp;·&nbsp; Open to AI Engineer, Data Analytics &amp; Full-Stack roles &nbsp;·&nbsp; Remote-friendly
+    </div>
+
+  </div>
+</body>
+</html>
